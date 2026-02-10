@@ -1,0 +1,23 @@
+#!/bin/bash
+PESSOA=$(whoami)
+#Esta e uma variavel somente para interacao com o usuario e tambem no arquivo de log
+DATA=$(date)
+#Esta variavel tambem sera atualizar no arquivo de log dentro da funcao Assembly_device
+
+#A funcao Assembly_device sera responsavel em realizar a montagem do dispositivo de armazenamento
+# e gerar log (seja o resultado certo ou nao)
+
+Assembly_device () {
+echo -n "$DATA $PESSOA " & >> log; mount -t vfat UUID=349C /mnt/
+}
+
+        echo "ola $PESSOA"
+        sleep 2
+        echo "Vamos preparar o dispositivo para iniciar o backup"
+        sleep 1
+            Assembly_device
+if [ $? = 0 ]; then
+        echo "dispositivo pronto para inciar o backup"
+else
+        echo "dispositivo nao foi encontrado"
+fi
